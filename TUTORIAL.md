@@ -661,8 +661,8 @@ const seaweedImg = new Image();
 let imagesLoaded = 0;
 
 // Load SVG files
-whaleImg.src = './assets/sonar-whale-light-bg.svg';
-seaweedImg.src = './assets/seaweed.svg';
+whaleImg.src = 'assets/sonar-whale-light-bg.svg';
+seaweedImg.src = 'assets/seaweed.svg';
 
 whaleImg.onload = () => { imagesLoaded++; };
 seaweedImg.onload = () => { imagesLoaded++; };
@@ -939,8 +939,8 @@ const whaleImg = new Image();
 const seaweedImg = new Image();
 let imagesLoaded = 0;
 
-whaleImg.src = './assets/sonar-whale-light-bg.svg';
-seaweedImg.src = './assets/seaweed.svg';
+whaleImg.src = 'assets/sonar-whale-light-bg.svg';
+seaweedImg.src = 'assets/seaweed.svg';
 
 whaleImg.onload = () => { imagesLoaded++; };
 seaweedImg.onload = () => { imagesLoaded++; };
@@ -1252,7 +1252,7 @@ Looking at our problematic code, SonarQube for IDE detects exactly these issues:
 
 ### Let's Fix These Issues:
 
-Create a new file called `game-fixed.js`:
+Update your existing `game.js` with the fixed version (replace all content):
 
 ```javascript
 // Get the canvas and drawing tools
@@ -1264,8 +1264,8 @@ const whaleImg = new Image();
 const seaweedImg = new Image();
 let imagesLoaded = 0;
 
-whaleImg.src = './assets/sonar-whale-light-bg.svg';
-seaweedImg.src = './assets/seaweed.svg';
+whaleImg.src = 'assets/sonar-whale-light-bg.svg';
+seaweedImg.src = 'assets/seaweed.svg';
 
 whaleImg.onload = () => { imagesLoaded++; };
 seaweedImg.onload = () => { imagesLoaded++; };
@@ -1333,6 +1333,7 @@ function isColliding(rect1, rect2) {
 }
 
 function gameOver() {
+    console.log('Game Over! Final score:', score); // Debugging: see in browser console (F12)
     gameRunning = false;
 }
 
@@ -1494,21 +1495,15 @@ canvas.addEventListener('touchstart', function(event) {
 createObstacle();
 ```
 
-### Update Your HTML:
-
-Change the script line in your `index.html`:
-
-```html
-    <script src="game-fixed.js"></script>
-```
-
 ### 🧪 Test the Fixed Version:
-1. **Save** your files (`Ctrl+S` or `Cmd+S`)
+1. **Save** your file (`Ctrl+S` or `Cmd+S`) - the script tag in `index.html` stays `src="game.js"` unchanged
 2. **Refresh** your HTML Preview or browser
 3. **Check the Problems panel** - should show **0 issues**! 🎉
 4. **Test the game** - it should work exactly the same but with better code
 5. **Mobile Test** - Try it on your phone! The touch controls work perfectly
 6. **Open Developer Console** (F12 in browser) and play - you'll see debug messages when you crash
+
+> **📌 Tip — checkpoint branch `step-7`**: The reference branch goes a step further than the code shown above. It also adds: named constants (`CANVAS_WIDTH`, `JUMP_POWER`, etc.) to eliminate magic numbers; `startGameLoop()` / `stopGameLoop()` helpers for proper resource cleanup; `console.log` calls in `gameOver()` and `restart()` for debugging; and a hidden debug overlay (press **D** in the browser) that shows collision boundaries as colored rectangles. These extras aren't required to pass all the SonarQube issues, but they represent professional polish — feel free to add them!
 
 ### 🤔 What We Fixed:
 
